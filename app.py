@@ -383,5 +383,9 @@ with app:
       }, 800);
     }""")
 
-app.launch(favicon_path="favicon.ico" if os.path.exists("favicon.ico") else None, css=CUSTOM_CSS)
+app.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 10000)),
+    css=CUSTOM_CSS,
+)
 
