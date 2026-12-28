@@ -1,0 +1,67 @@
+import os
+import requests
+from PIL import Image, ImageDraw, ImageFont
+from google.colab import files
+
+# Create high-res dark royal navy background
+size = 512
+img = Image.new("RGBA", (size, size), (13, 18, 33, 255))
+draw = ImageDraw.Draw(img)
+
+# 1. Outer golden braided / double ring borders
+draw.ellipse((20, 20, size - 20, size - 20), outline=(243, 198, 95, 255), width=10)
+draw.ellipse((38, 38, size - 38, size - 38), outline=(218, 165, 32, 255), width=3)
+draw.ellipse((50, 50, size - 50, size - 50), outline=(255, 215, 0, 255), width=6)
+draw.ellipse((64, 64, size - 64, size - 64), outline=(78, 205, 196, 255), width=2)
+
+# 2. Decorative inner accents (stars & details)
+draw.ellipse((82, 82, size - 82, size - 82), outline=(243, 198, 95, 120), width=2)
+# Tiny golden corner star accents
+stars = [(110, 150), (402, 150), (110, 362), (402, 362), (256, 74), (256, 438)]
+for sx, sy in stars:
+    draw.ellipse((sx-4, sy-4, sx+4, sy+4), fill=(255, 215, 0, 255))
+
+# 3. Text: "SDG 5" bold golden display
+font_sdg = ImageFont.load_default(size=130)
+bbox_sdg = draw.textbbox((0, 0), "SDG 5", font=font_sdg)
+w_sdg, h_sdg = bbox_sdg[2] - bbox_sdg[0], bbox_sdg[3] - bbox_sdg[1]
+x_sdg = (size - w_sdg) / 2
+y_sdg = (size - h_sdg) / 2 - 15
+
+# Drop shadow for depth
+draw.text((x_sdg + 4, y_sdg + 4), "SDG 5", fill=(8, 12, 22, 255), font=font_sdg)
+# Bright golden primary text
+draw.text((x_sdg, y_sdg), "SDG 5", fill=(255, 215, 0, 255), font=font_sdg)
+
+# 4. Top text: "CLAIM YOUR VOICE"
+font_sub = ImageFont.load_default(size=24)
+bbox_top = draw.textbbox((0, 0), "CLAIM YOUR VOICE", font=font_sub)
+w_top = bbox_top[2] - bbox_top[0]
+draw.text(((size - w_top) / 2, 102), "CLAIM YOUR VOICE", fill=(243, 198, 95, 255), font=font_sub)
+
+# 5. Bottom text: "UN SDG 5 ADVOCATE"
+bbox_bot = draw.textbbox((0, 0), "UN SDG 5 ADVOCATE", font=font_sub)
+w_bot = bbox_bot[2] - bbox_bot[0]
+draw.text(((size - w_bot) / 2, 385), "UN SDG 5 ADVOCATE", fill=(78, 205, 196, 255), font=font_sub)
+
+# 6. Save as ICO file with standard browser sizes
+img.save("favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (256, 256)])
+print("✅ Generated favicon.ico successfully!")
+
+# Download to your computer
+files.download("favicon.ico")
+from PIL import Image
+from IPython.display import display
+from google.colab import files
+
+# 1. Display the generated icon right inside Colab
+with Image.open("favicon.ico") as ico:
+    preview = ico.convert("RGBA").resize((256, 256), Image.NEAREST)
+    display(preview)
+
+# 2. Save a PNG copy too (easier to double-check in Windows Photos)
+preview.save("favicon_preview.png")
+
+# 3. Trigger downloads
+files.download("favicon.ico")
+files.download("favicon_preview.png")
